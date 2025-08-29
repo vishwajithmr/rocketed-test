@@ -6,16 +6,30 @@ class Exam extends Model {}
 Exam.init(
   {
     id: {
-      type: DataTypes.BIGINT.UNSIGNED,
+      type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
     },
-    name: { type: DataTypes.STRING, allowNull: false },
-    total_questions: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false },
-    questions_in_exam: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false },
-    passing_percentage: { type: DataTypes.FLOAT.UNSIGNED, allowNull: false },
-    start_date: { type: DataTypes.DATE, allowNull: false },
-    status: { type: DataTypes.ENUM('DRAFT', 'PUBLISHED'), defaultValue: 'DRAFT' },
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    total_no_of_questions: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    no_of_questions_in_exam: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    passing_percentage: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    start_date: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
   },
   {
     sequelize,
