@@ -1,4 +1,4 @@
-import sequelize from '../config/db/db.js';
+import sequelize from '../config/db.js';
 import Exam from '../models/exam.model.js';
 import Question from '../models/question.model.js';
 import { Op } from 'sequelize';

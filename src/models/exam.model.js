@@ -1,5 +1,5 @@
 import { DataTypes, Model } from 'sequelize';
-import sequelize from '../config/db/db.js';
+import sequelize from '../config/db.js';
 
 class Exam extends Model {}
 
