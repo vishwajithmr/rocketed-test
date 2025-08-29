@@ -1,0 +1,66 @@
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) UNIQUE,
+  name VARCHAR(255),
+  createdAt DATETIME,
+  updatedAt DATETIME
+);
+
+CREATE TABLE exams (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  totalQuestions INT NOT NULL,
+  configuredQuestions INT NOT NULL,
+  passingPercentage INT NOT NULL,
+  examStartDate DATETIME NOT NULL,
+  status ENUM('DRAFT', 'PUBLISHED') DEFAULT 'DRAFT',
+  createdAt DATETIME,
+  updatedAt DATETIME
+);
+
+CREATE TABLE questions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  examId INT,
+  questionNumber INT,
+  questionText TEXT,
+  type ENUM('SINGLE_SELECT', 'MULTI_SELECT'),
+  createdAt DATETIME,
+  updatedAt DATETIME,
+  UNIQUE (examId, questionNumber),
+  FOREIGN KEY (examId) REFERENCES exams(id)
+);
+
+CREATE TABLE options (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  questionId INT,
+  text TEXT,
+  createdAt DATETIME,
+  FOREIGN KEY (questionId) REFERENCES questions(id)
+);
+
+CREATE TABLE answers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  questionId INT,
+  optionId INT,
+  FOREIGN KEY (questionId) REFERENCES questions(id),
+  FOREIGN KEY (optionId) REFERENCES options(id)
+);
+
+CREATE TABLE attempts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  examId INT,
+  userId INT,
+  startedAt DATETIME,
+  submittedAt DATETIME,
+  FOREIGN KEY (examId) REFERENCES exams(id),
+  FOREIGN KEY (userId) REFERENCES users(id)
+);
+
+CREATE TABLE attempt_answers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  attemptId INT,
+  questionId INT,
+  selectedOptions JSON,
+  FOREIGN KEY (attemptId) REFERENCES attempts(id),
+  FOREIGN KEY (questionId) REFERENCES questions(id)
+);
